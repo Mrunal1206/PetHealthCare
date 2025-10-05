@@ -1,0 +1,33 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Pets</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Pets</h2>
+    <a class="btn btn-success" href="/pets/new">+ Add Pet</a>
+  </div>
+  <table class="table table-hover">
+    <thead><tr><th>Name</th><th>Species</th><th>Breed</th><th>Owner</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="p : ${pets}">
+        <td th:text="${p.name}">PetName</td>
+        <td th:text="${p.species}">Dog</td>
+        <td th:text="${p.breed}">Breed</td>
+        <td th:text="${p.owner != null ? p.owner.name : '—'}">Owner</td>
+        <td>
+          <a th:href="@{'/pets/edit/' + ${p.id}}" class="btn btn-sm btn-primary">Edit</a>
+          <a th:href="@{'/pets/delete/' + ${p.id}}" class="btn btn-sm btn-danger" onclick="return confirm('Delete pet?')">Delete</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <a href="/" class="btn btn-link">← Back</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Owners</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Owners</h2>
+    <a class="btn btn-success" href="/owners/new">+ Add Owner</a>
+  </div>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr th:each="o : ${owners}">
+        <td th:text="${o.name}">Name</td>
+        <td th:text="${o.phone}">Phone</td>
+        <td th:text="${o.email}">Email</td>
+        <td th:text="${o.address}">Address</td>
+        <td>
+          <a th:href="@{'/owners/edit/' + ${o.id}}" class="btn btn-sm btn-primary">Edit</a>
+          <a th:href="@{'/owners/delete/' + ${o.id}}" class="btn btn-sm btn-danger" onclick="return confirm('Delete owner?')">Delete</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <a href="/" class="btn btn-link">← Back</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Pet Health Care System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="/">HappyPaws ✚</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/owners">Owners</a></li>
+        <li class="nav-item"><a class="nav-link" href="/pets">Pets</a></li>
+        <li class="nav-item"><a class="nav-link" href="/appointments">Appointments</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="py-5 text-center text-white" style="background: linear-gradient(90deg,#3b82f6,#06b6d4);">
+  <div class="container">
+    <h1 class="display-5">Pet Health Care System</h1>
+    <p class="lead">Manage pets, owners and appointments — simple and secure</p>
+    <h2 class="display-7">Contact: +91 8888899999</h2>
+    <a class="btn btn-light btn-lg" href="/pets">Get Started</a>
+  </div>
+</header>
+
+<section class="container my-5">
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Pets</h5>
+          <p class="card-text">Add, edit and view pet details and medical history.</p>
+          <a href="/pets" class="btn btn-primary">Manage Pets</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Owners</h5>
+          <p class="card-text">Manage owner contact details and address.</p>
+          <a href="/owners" class="btn btn-primary">Manage Owners</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Appointments</h5>
+          <p class="card-text">Schedule checkups, vaccinations and treatments.</p>
+          <a href="/appointments" class="btn btn-primary">Manage Appointments</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center py-4">
+  <small>© 2025 PetCare — Built with ♥</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
